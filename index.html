@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will you be my Valentine?</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Main Question -->
+        <h1 class="main-heading">Dear Roche, will you be my Valentine?</h1>
+
+        <!-- Buttons -->
+        <div class="button-container">
+            <button id="yesBtn" class="btn yes-btn">Yes</button>
+            <button id="noBtn" class="btn no-btn">No</button>
+        </div>
+
+        <!-- Heart Meter Section -->
+        <div class="heart-game-section">
+            <p class="heart-game-text">Bonus: Find the hearts</p>
+            <div class="heart-meter-container">
+                <div class="heart-meter-label">Progress</div>
+                <div class="heart-meter">
+                    <div id="heartMeterFill" class="heart-meter-fill"></div>
+                </div>
+                <div class="heart-meter-percentage"><span id="heartPercentage">0</span>%</div>
+            </div>
+        </div>
+
+        <!-- Floating Hearts Container -->
+        <div id="floatingHeartsContainer"></div>
+
+        <!-- Love Message Modal (hidden initially) -->
+        <div id="loveModal" class="love-modal hidden">
+            <div class="love-modal-content">
+                <div class="big-heart">❤️</div>
+                <h2>I LOVE YOU ❤️</h2>
+            </div>
+        </div>
+
+        <!-- Confetti Container -->
+        <div id="confettiContainer"></div>
+    </div>
+
+    <script src="js/confetti.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,423 @@
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #faf8f6 0%, #f5e6e8 50%, #faf0f3 100%);
+    min-height: 100vh;
+    padding: 20px;
+    scroll-behavior: smooth;
+}
+
+/* Back Button */
+.back-button-container {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 100;
+}
+
+.back-button {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    background-color: transparent;
+    color: #8b2332;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: 2px solid #8b2332;
+}
+
+.back-button:hover {
+    background-color: #8b2332;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Photo Counter */
+.photo-counter {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    padding: 0.6rem 1.2rem;
+    background-color: rgba(255, 255, 255, 0.95);
+    color: #8b2332;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 2px solid #8b2332;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Container */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding-top: 80px;
+}
+
+/* Page Title */
+.page-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #8b2332;
+    margin-bottom: 1rem;
+    text-shadow: none;
+    animation: fadeInDown 0.8s ease;
+    font-weight: 600;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #6b4c5c;
+    margin-bottom: 3rem;
+    font-style: italic;
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Carousel Container */
+.carousel-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    min-height: 500px;
+}
+
+/* Photo Gallery - now acts as carousel viewport */
+.photo-gallery {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    overflow: hidden;
+}
+
+/* Photo Item - Carousel Slide */
+.photo-item {
+    display: none;
+    background-color: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(139, 35, 50, 0.08);
+    animation: fadeIn 0.4s ease;
+}
+
+.photo-item.active {
+    display: block;
+}
+
+/* Carousel Navigation Arrows */
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(139, 35, 50, 0.9);
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.carousel-arrow:hover {
+    background-color: #8b2332;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-arrow:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+.carousel-arrow-left {
+    left: 10px;
+}
+
+.carousel-arrow-right {
+    right: 10px;
+}
+
+/* Carousel Indicators (dots) */
+.carousel-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 2rem;
+}
+
+.carousel-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(139, 35, 50, 0.3);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.carousel-dot:hover {
+    background-color: rgba(139, 35, 50, 0.6);
+}
+
+.carousel-dot.active {
+    background-color: #8b2332;
+    transform: scale(1.2);
+}
+
+/* Photo Image Container */
+.photo-img-container {
+    width: 100%;
+    height: 450px;
+    background-color: white;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    overflow: hidden;
+}
+
+/* Photo Image */
+.photo-img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 10px;
+    display: block;
+    object-fit: contain;
+}
+
+/* Photo Caption */
+.photo-caption {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #8b2332;
+    font-weight: 500;
+    margin-top: 1rem;
+}
+
+.photo-date {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #6b4c5c;
+    margin-top: 0.5rem;
+    font-style: italic;
+}
+
+/* No Photos Message */
+.no-photos-message {
+    text-align: center;
+    padding: 4rem 2rem;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.no-photos-message .heart-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: heartBeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    25%, 75% {
+        transform: scale(1.1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.no-photos-message p {
+    font-size: 1.2rem;
+    color: #8b2332;
+    margin-bottom: 1rem;
+}
+
+.no-photos-message .hint {
+    font-size: 1rem;
+    color: #6b4c5c;
+    font-style: italic;
+}
+
+.no-photos-message code {
+    background-color: #f5e6e8;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    color: #8b2332;
+}
+
+/* Hidden Class */
+.hidden {
+    display: none !important;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 2rem;
+    color: #6b4c5c;
+    font-style: italic;
+    margin-top: 2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding-top: 100px;
+    }
+
+    .page-title {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .back-button {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+    }
+
+    .photo-item {
+        padding: 1rem;
+    }
+
+    .photo-caption {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-title {
+        font-size: 1.5rem;
+    }
+
+    .subtitle {
+        font-size: 0.9rem;
+        margin-bottom: 2rem;
+    }
+
+    .carousel-container {
+        min-height: 350px;
+    }
+
+    .photo-img-container {
+        height: 300px;
+    }
+
+    .photo-item {
+        padding: 0.8rem;
+    }
+
+    .carousel-arrow {
+        width: 40px;
+        height: 40px;
+        font-size: 1.5rem;
+    }
+
+    .carousel-arrow-left {
+        left: 5px;
+    }
+
+    .carousel-arrow-right {
+        right: 5px;
+    }
+
+    .carousel-dot {
+        width: 10px;
+        height: 10px;
+    }
+
+    .back-button-container {
+        top: 10px;
+        left: 10px;
+    }
+
+    .photo-counter {
+        top: 10px;
+        right: 10px;
+        padding: 0.4rem 0.8rem;
+        font-size: 0.85rem;
+    }
+
+    .no-photos-message {
+        padding: 2rem 1rem;
+    }
+
+    .no-photos-message .heart-icon {
+        font-size: 3rem;
+    }
+
+    .no-photos-message p {
+        font-size: 1rem;
+    }
+}
+
+/* Loading Animation (optional) */
+.loading {
+    text-align: center;
+    padding: 3rem;
+    font-size: 1.5rem;
+    color: #8b2332;
+}
+
+.loading::after {
+    content: '...';
+    animation: dots 1.5s steps(3, end) infinite;
+}
+
+@keyframes dots {
+    0%, 20% {
+        content: '.';
+    }
+    40% {
+        content: '..';
+    }
+    60%, 100% {
+        content: '...';
+    }
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Memories Together ❤️</title>
+    <link rel="stylesheet" href="css/memories.css">
+</head>
+<body>
+    <!-- Back to Home Button -->
+    <div class="back-button-container">
+        <a href="index.html" class="back-button">← Back to Home</a>
+    </div>
+
+    <!-- Photo Counter -->
+    <div class="photo-counter" id="photoCounter"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Title -->
+        <h1 class="page-title">Some of our memories <3 </h1>
+
+        <!-- Carousel Container -->
+        <div class="carousel-container">
+            <!-- Navigation Arrow - Previous -->
+            <button class="carousel-arrow carousel-arrow-left" id="prevBtn" aria-label="Previous photo">
+                &#8249;
+            </button>
+
+            <!-- Photo Gallery Container (populated by JavaScript) -->
+            <div id="photoGallery" class="photo-gallery">
+                <!-- Photos will be dynamically inserted here -->
+            </div>
+
+            <!-- Navigation Arrow - Next -->
+            <button class="carousel-arrow carousel-arrow-right" id="nextBtn" aria-label="Next photo">
+                &#8250;
+            </button>
+        </div>
+
+        <!-- Carousel Indicators -->
+        <div class="carousel-indicators" id="carouselIndicators">
+            <!-- Dots will be dynamically inserted here -->
+        </div>
+
+        <!-- No Photos Message (shown if no photos exist) -->
+        <div id="noPhotosMessage" class="no-photos-message hidden">
+            <div class="heart-icon">💕</div>
+            <p>Add your photos to the <code>photos/</code> folder to see them here!</p>
+            <p class="hint">Edit <code>memories.js</code> to add photo paths and captions.</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Made with love for my Valentine</p>
+    </footer>
+
+    <script src="js/memories.js"></script>
+</body>
+</html>

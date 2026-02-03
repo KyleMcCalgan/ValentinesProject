@@ -1,0 +1,399 @@
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #faf8f6 0%, #f5e6e8 50%, #faf0f3 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+    max-width: 800px;
+    width: 90%;
+    position: relative;
+    z-index: 1;
+}
+
+/* Main Heading */
+.main-heading {
+    font-size: 3.5rem;
+    color: #8b2332;
+    margin-bottom: 3.5rem;
+    text-shadow: none;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+/* Button Container */
+.button-container {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+    font-size: 1.8rem;
+    padding: 1.4rem 3.5rem;
+    border: 3px solid;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 600;
+    background-color: transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: -1;
+}
+
+.yes-btn {
+    border-color: #8b2332;
+    color: #8b2332;
+}
+
+.yes-btn::before {
+    background-color: #8b2332;
+}
+
+.yes-btn:hover {
+    color: white;
+}
+
+.yes-btn:hover::before {
+    width: 100%;
+}
+
+.no-btn {
+    border-color: #6b4c5c;
+    color: #6b4c5c;
+}
+
+.no-btn::before {
+    background-color: #6b4c5c;
+}
+
+.no-btn:hover {
+    color: white;
+}
+
+.no-btn:hover::before {
+    width: 100%;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* Hidden class for No button */
+.hidden {
+    display: none !important;
+}
+
+/* Fade out animation for No button */
+.fade-out {
+    animation: fadeOut 0.5s ease-out forwards;
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+}
+
+/* Heart Game Section */
+.heart-game-section {
+    margin-top: 2rem;
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+}
+
+.heart-game-section:hover {
+    opacity: 1;
+}
+
+.heart-game-text {
+    font-size: 0.9rem;
+    color: #6b4c5c;
+    margin-bottom: 0.5rem;
+    font-weight: 400;
+}
+
+/* Heart Meter */
+.heart-meter-container {
+    max-width: 250px;
+    margin: 0 auto;
+}
+
+.heart-meter-label {
+    font-size: 0.8rem;
+    color: #6b4c5c;
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+}
+
+.heart-meter {
+    width: 100%;
+    height: 18px;
+    background-color: rgba(107, 76, 92, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: none;
+    border: 1px solid rgba(107, 76, 92, 0.2);
+}
+
+.heart-meter-fill {
+    height: 100%;
+    width: 0%;
+    background: #8b2332;
+    transition: width 0.5s ease;
+    border-radius: 10px;
+}
+
+.heart-meter-percentage {
+    margin-top: 0.3rem;
+    font-size: 0.9rem;
+    color: #6b4c5c;
+    font-weight: 500;
+}
+
+/* Floating Hearts */
+#floatingHeartsContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.floating-heart {
+    position: absolute;
+    font-size: 3rem;
+    cursor: pointer;
+    pointer-events: all;
+    user-select: none;
+    animation: float 4s ease-in-out infinite;
+    transition: transform 0.3s ease, opacity 0.3s ease, filter 0.3s ease;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.08));
+    opacity: 0.9;
+}
+
+.floating-heart:hover {
+    transform: scale(1.15);
+    filter: drop-shadow(0 4px 8px rgba(139, 35, 50, 0.3));
+    opacity: 1;
+}
+
+.floating-heart.clicked {
+    animation: heartClick 0.5s ease-out forwards;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+    50% {
+        transform: translateY(-40px) rotate(-5deg);
+    }
+    75% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+}
+
+@keyframes heartClick {
+    0% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.5) rotate(180deg);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scale(0) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Love Modal */
+.love-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.5s ease;
+}
+
+.love-modal-content {
+    background-color: white;
+    padding: 3rem;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    animation: scaleIn 0.5s ease;
+    border: 2px solid rgba(139, 35, 50, 0.1);
+}
+
+.big-heart {
+    font-size: 5rem;
+    animation: heartBeat 1s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    25%, 75% {
+        transform: scale(1.2);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.love-modal h2 {
+    font-size: 2.5rem;
+    color: #8b2332;
+    margin-top: 1rem;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Confetti Container */
+#confettiContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+}
+
+.confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    opacity: 1;
+    animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-heading {
+        font-size: 2.5rem;
+    }
+
+    .btn {
+        font-size: 1.4rem;
+        padding: 1.2rem 2.5rem;
+        border-width: 2px;
+    }
+
+    .button-container {
+        gap: 1.5rem;
+    }
+
+    .heart-game-text {
+        font-size: 0.85rem;
+    }
+
+    .floating-heart {
+        font-size: 2.5rem;
+    }
+
+    .heart-meter-container {
+        max-width: 200px;
+    }
+
+    .love-modal h2 {
+        font-size: 2rem;
+    }
+
+    .big-heart {
+        font-size: 4rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-heading {
+        font-size: 1.8rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .btn {
+        font-size: 1.2rem;
+        padding: 1rem 2rem;
+        border-width: 2px;
+    }
+
+    .heart-meter-container {
+        max-width: 180px;
+    }
+
+    .heart-game-section {
+        margin-top: 1.5rem;
+    }
+}
